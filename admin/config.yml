@@ -2,15 +2,22 @@ backend:
   name: github
   repo: redafone/mysite
   branch: main
+
 media_folder: "uploads"
 public_folder: "/uploads"
+
 collections:
   - name: "products"
     label: "Products"
-    file: "products.json"
-    fields:
-      - { label: "Product List", name: "products", widget: "list", fields: [
-          { label: "Name", name: "name", widget: "string" },
-          { label: "Description", name: "desc", widget: "text" },
-          { label: "Image", name: "img", widget: "image" }
-        ]}
+    files:
+      - label: "Product List"
+        name: "product_list"
+        file: "products.json"
+        fields:
+          - label: "Product List"
+            name: "products"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Image", name: "img", widget: "image" }
