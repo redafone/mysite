@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>ABC Trading</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<div class="container">
+  <h2>Product List</h2>
+  <div class="grid" id="productList"></div>
+</div>
+
+<script>
+fetch("products.json")
+.then(r=>r.json())
+.then(data=>{
+  const list = data.items.sort((a,b)=>a.sort - b.sort);
+  const wrap = document.getElementById("productList");
+  list.forEach(p=>{
+    wrap.innerHTML += `
+      <div class="card">
+        <img src="${p.img}" alt="${p.title}">
+        <div class="card-body">
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <p>${p.note || ""}</p>
+        </div>
+      </div>
+    `
+  })
+})
+</script>
+</body>
+</html>
