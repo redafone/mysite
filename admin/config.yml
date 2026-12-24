@@ -1,23 +1,21 @@
 backend:
-  name: github-gateway
-  repo: redafone/mysite
+  name: turbo-github
+  turbo_site_id: "ba04534e-7af7-4de8-9c8e-d7e6cabad1a9"
   branch: main
 
-media_folder: "uploads"
-public_folder: "/uploads"
+media_folder: "images"
+public_folder: "/images"
 
 collections:
   - name: "products"
     label: "Products"
-    files:
-      - label: "Product List"
-        name: "product_list"
-        file: "products.json"
-        fields:
-          - label: "Product List"
-            name: "products"
-            widget: "list"
-            fields:
-              - { label: "Name", name: "name", widget: "string" }
-              - { label: "Description", name: "desc", widget: "text" }
-              - { label: "Image", name: "img", widget: "image" }
+    label_singular: "Product"
+    folder: "products"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Product Name", name: "title", widget: "string" }
+      - { label: "Cover Image", name: "image", widget: "image" }
+      - { label: "Short Description", name: "desc", widget: "text" }
+      - { label: "Price", name: "price", widget: "string" }
+      - { label: "Detail Content", name: "body", widget: "markdown" }
