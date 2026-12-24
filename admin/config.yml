@@ -1,5 +1,5 @@
 backend:
-  name: github
+  name: github-gateway
   repo: redafone/mysite
   branch: main
 
