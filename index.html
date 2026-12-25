@@ -1,184 +1,1569 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Products | B2B Show</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Professional 3C electronics, promotional gifts and OEM/ODM manufacturer for global buyers." />
+  <title>REDAFONE | 3C Electronics & Promotional Gifts Supplier</title>
+
   <style>
-    * {box-sizing: border-box;margin:0;padding:0;font-family:Arial,sans-serif;}
-    :root {--primary:#165DFF;--light:#f0f6ff;--text:#222;--gray:#666;}
-    body {background:#fff;color:var(--text);line-height:1.6;}
-    header {background:var(--primary);color:white;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
-    .logo {font-size:20px;font-weight:bold;}
-    nav a {color:#fff;margin:0 10px;text-decoration:none;}
-    .lang-btn {padding:6px 12px;border:none;border-radius:6px;cursor:pointer;margin-left:8px;}
-    .banner {background:var(--light);padding:60px 5%;text-align:center;}
-    .banner h1 {font-size:32px;color:var(--primary);margin-bottom:12px;}
-    .container {max-width:1200px;margin:0 auto;padding:40px 5%;}
-    .section-title {text-align:center;margin-bottom:30px;font-size:24px;color:var(--primary);}
-    .product-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;}
-    .card {border:1px solid #e8edf7;border-radius:10px;overflow:hidden;transition:0.2s;}
-    .card:hover {box-shadow:0 4px 16px #00000018;}
-    .card img {width:100%;height:200px;object-fit:cover;}
-    .card-body {padding:16px;}
-    .card h3 {margin-bottom:8px;}
-    .card p {color:var(--gray);font-size:14px;margin-bottom:10px;}
-    .btn {display:inline-block;padding:8px 14px;background:var(--primary);color:white;border-radius:6px;text-decoration:none;margin:4px;}
-    footer {background:#0f3b99;color:#fff;text-align:center;padding:20px;margin-top:40px;}
-    .modal {position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;z-index:99;}
-    .modal-content {background:#fff;padding:24px;border-radius:10px;width:90%;max-width:600px;max-height:85vh;overflow-y:auto;}
-    .close {float:right;font-size:24px;cursor:pointer;}
+    :root {
+      --blue-900: #082f7a;
+      --blue-800: #0e42c4;
+      --blue-700: #165dff;
+      --blue-600: #2f73ff;
+      --blue-100: #e8f1ff;
+      --blue-50: #f4f8ff;
+      --text: #14213d;
+      --muted: #667085;
+      --white: #ffffff;
+      --border: #e2eaff;
+      --shadow: 0 18px 45px rgba(14, 66, 196, 0.10);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: var(--blue-900);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 13px;
+      padding: 8px 0;
+    }
+
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topbar strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--blue-700);
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--blue-900);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-weight: 600;
+      color: #344054;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--blue-700);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .lang-btn,
+    .menu-btn {
+      border: 1px solid var(--border);
+      background: var(--blue-50);
+      color: var(--blue-800);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(96, 165, 250, 0.34), transparent 30%),
+        radial-gradient(circle at 12% 88%, rgba(29, 78, 216, 0.24), transparent 34%),
+        linear-gradient(135deg, #082f7a 0%, #0e42c4 52%, #2f73ff 100%);
+      color: #fff;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to right, black, transparent 78%);
+    }
+
+    .hero-grid {
+      position: relative;
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 56px;
+      padding: 76px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.08;
+      letter-spacing: -1.6px;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: rgba(255,255,255,0.84);
+      font-size: 18px;
+      margin-bottom: 34px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--blue-800);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.42);
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 42px;
+      max-width: 620px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.09);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      color: rgba(255,255,255,0.72);
+      font-size: 13px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 420px;
+    }
+
+    .hero-card {
+      position: absolute;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.13);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 26px;
+    }
+
+    .hero-card.main {
+      inset: 30px 0 30px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-card.small-one {
+      width: 210px;
+      left: -10px;
+      bottom: 18px;
+    }
+
+    .hero-card.small-two {
+      width: 190px;
+      right: -8px;
+      top: 0;
+    }
+
+    .visual-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.20);
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .hero-card h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      font-size: 14px;
+      margin: 0;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #7dd3fc;
+      box-shadow: 0 0 0 6px rgba(125, 211, 252, 0.18);
+      margin-right: 8px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 88px 0;
+    }
+
+    .section.gray {
+      background: var(--blue-50);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 38px;
+    }
+
+    .section-head.center {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .section-kicker {
+      color: var(--blue-700);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: #101828;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 680px;
+      margin-top: 14px;
+      font-size: 16px;
+    }
+
+    .text-link {
+      color: var(--blue-700);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Category cards */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .category-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(14, 66, 196, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .category-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--blue-100);
+      color: var(--blue-700);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .category-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .category-card p {
+      color: var(--muted);
+    }
+
+    /* Products */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(16, 24, 40, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, #eef5ff, #dbe8ff);
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.045);
+    }
+
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--blue-700);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .product-media.has-image .img-fallback {
+      display: none;
+    }
+
+    .product-badge {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      color: var(--blue-800);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 17px;
+      line-height: 1.35;
+      color: #101828;
+      min-height: 46px;
+    }
+
+    .product-desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--blue-50);
+      color: var(--blue-800);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .small-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .small-btn.light {
+      background: #fff;
+      color: var(--blue-800);
+    }
+
+    .small-btn.solid {
+      background: var(--blue-700);
+      color: #fff;
+      border-color: var(--blue-700);
+    }
+
+    .state-box {
+      grid-column: 1 / -1;
+      padding: 46px 24px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+      border: 1px dashed #b9ccff;
+      border-radius: var(--radius);
+    }
+
+    .state-box.error {
+      color: #b42318;
+      border-color: #fda29b;
+      background: #fff7f6;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--blue-100);
+      border-top-color: var(--blue-700);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* About split */
+    .split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .split-visual {
+      min-height: 390px;
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(22,93,255,0.92), rgba(8,47,122,0.94)),
+        radial-gradient(circle at 30% 20%, #93c5fd, transparent 35%);
+      color: #fff;
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .split-visual::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 42px solid rgba(255,255,255,0.10);
+      border-radius: 50%;
+      right: -90px;
+      top: -90px;
+    }
+
+    .split-visual h3 {
+      position: relative;
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .split-visual p {
+      position: relative;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin: 26px 0 32px;
+    }
+
+    .check-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: #344054;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue-100);
+      color: var(--blue-700);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+      margin-top: 1px;
+    }
+
+    /* Advantages */
+    .advantage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .advantage-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .advantage-card .num {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--blue-700);
+      margin-bottom: 18px;
+    }
+
+    .advantage-card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .advantage-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, var(--blue-900), var(--blue-700));
+      color: #fff;
+      border-radius: 28px;
+      padding: 58px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 {
+      font-size: clamp(28px, 3vw, 38px);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,0.78);
+    }
+
+    /* Footer */
+    footer {
+      background: #08142f;
+      color: rgba(255,255,255,0.68);
+      padding: 54px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 34px;
+    }
+
+    footer .logo {
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    footer .logo span {
+      color: #7db4ff;
+    }
+
+    footer h4 {
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    footer a {
+      display: block;
+      padding: 5px 0;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,0.10);
+      padding-top: 20px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 20, 47, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: min(920px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.32);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .modal-image {
+      min-height: 360px;
+      background: var(--blue-50);
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      padding: 34px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 18px;
+      top: 16px;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: var(--blue-50);
+      color: var(--blue-900);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .modal-content h2 {
+      padding-right: 42px;
+      margin-bottom: 14px;
+      color: #101828;
+    }
+
+    .modal-body {
+      color: #475467;
+      margin-top: 18px;
+    }
+
+    .modal-body h1,
+    .modal-body h2,
+    .modal-body h3 {
+      margin: 18px 0 10px;
+      color: #101828;
+    }
+
+    .modal-body p,
+    .modal-body li {
+      margin-bottom: 10px;
+    }
+
+    .modal-body ul,
+    .modal-body ol {
+      padding-left: 22px;
+    }
+
+    /* Mobile */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split,
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .product-grid,
+      .advantage-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 38px 28px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        display: none;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 68px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 10px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 13px 12px;
+        border-radius: 10px;
+      }
+
+      .nav-links a:hover {
+        background: var(--blue-50);
+      }
+
+      .section {
+        padding: 62px 0;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .product-grid,
+      .advantage-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        min-height: auto;
+        padding: 58px 0;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-image {
+        min-height: 240px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <div class="logo">B2B Trade</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <button class="lang-btn" id="langSwitch">EN / CN</button>
-    </nav>
-  </header>
-
-  <section class="banner" id="home">
-    <h1 data-en="Reliable Supplier" data-cn="靠谱外贸供应商">Reliable Supplier</h1>
-    <p data-en="We provide high-quality products for global buyers" data-cn="为全球采购商提供优质产品">We provide high-quality products for global buyers</p>
-  </section>
-
-  <div class="container" id="products">
-    <h2 class="section-title" data-en="Our Products" data-cn="产品展示">Our Products</h2>
-    <div class="product-grid" id="productList"></div>
-  </div>
-
-  <div class="modal" id="detailModal">
-    <div class="modal-content">
-      <span class="close">&times;</span>
-      <div id="modalBody"></div>
+  <div class="topbar">
+    <div class="container">
+      <span data-i18n="topbar">Professional 3C Electronics & Promotional Gifts Manufacturer</span>
+      <span><strong>Email:</strong> sales@redafone.com</span>
     </div>
   </div>
 
+  <header>
+    <div class="container navbar">
+      <a class="logo" href="index.html">REDA<span>FONE</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a class="active" href="index.html" data-i18n="home">Home</a>
+        <a href="products.html" data-i18n="products">Products</a>
+        <a href="about.html" data-i18n="about">About Us</a>
+        <a href="contact.html" data-i18n="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langBtn" type="button">中文</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse-dot"></span><span data-i18n="heroEyebrow">OEM / ODM · Export Supply</span></div>
+          <h1 data-i18n="heroTitle">Reliable Electronics & Custom Gift Solutions for Global Brands</h1>
+          <p data-i18n="heroDesc">We help importers, wholesalers and promotional companies source market-ready 3C products, creative gifts and customized merchandise with stable quality and responsive service.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="products.html" data-i18n="viewProducts">View Products</a>
+            <a class="btn btn-outline" href="contact.html" data-i18n="getQuote">Get a Quote</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>3C</strong>
+              <span data-i18n="stat1">Consumer Electronics</span>
+            </div>
+            <div class="stat">
+              <strong>OEM</strong>
+              <span data-i18n="stat2">Logo & Packaging</span>
+            </div>
+            <div class="stat">
+              <strong>B2B</strong>
+              <span data-i18n="stat3">Wholesale & Export</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card main">
+            <div>
+              <div class="visual-icon">🎧</div>
+              <h3 data-i18n="heroCardTitle">Hot Product Categories</h3>
+              <p data-i18n="heroCardDesc">Audio devices, fans, smart gadgets, drinkware, keychains and promotional gifts.</p>
+            </div>
+            <div class="hero-buttons">
+              <a class="btn btn-primary" href="#products" data-i18n="explore">Explore Now</a>
+            </div>
+          </div>
+          <div class="hero-card small-one">
+            <div class="visual-icon">🚚</div>
+            <h3 data-i18n="fastDelivery">Global Shipping</h3>
+            <p data-i18n="fastDeliveryDesc">Flexible logistics support.</p>
+          </div>
+          <div class="hero-card small-two">
+            <div class="visual-icon">✅</div>
+            <h3 data-i18n="qc">Quality Check</h3>
+            <p data-i18n="qcDesc">Pre-shipment inspection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <div>
+            <div class="section-kicker" data-i18n="catKicker">What We Supply</div>
+            <h2 class="section-title" data-i18n="catTitle">Product Categories</h2>
+            <p class="section-desc" style="margin-left:auto;margin-right:auto;" data-i18n="catDesc">Suitable for wholesale, retail, corporate promotion and custom brand projects.</p>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <article class="category-card">
+            <div class="category-icon">🎧</div>
+            <h3 data-i18n="cat1Title">3C Electronics</h3>
+            <p data-i18n="cat1Desc">Earphones, speakers, fans, chargers, phone accessories and smart daily devices.</p>
+          </article>
+          <article class="category-card">
+            <div class="category-icon">🎁</div>
+            <h3 data-i18n="cat2Title">Promotional Gifts</h3>
+            <p data-i18n="cat2Desc">Custom keychains, drinkware, gift sets, festival items and branded merchandise.</p>
+          </article>
+          <article class="category-card">
+            <div class="category-icon">🏭</div>
+            <h3 data-i18n="cat3Title">OEM / ODM Projects</h3>
+            <p data-i18n="cat3Desc">Logo printing, color customization, packaging design and product development support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products loaded from GitHub -->
+    <section class="section gray" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="productKicker">Selected Items</div>
+            <h2 class="section-title" data-i18n="productTitle">Latest Products</h2>
+            <p class="section-desc" data-i18n="productDesc">Products are automatically loaded from the Decap CMS product collection.</p>
+          </div>
+          <a class="text-link" href="products.html" data-i18n="viewAll">View all →</a>
+        </div>
+
+        <div class="product-grid" id="homeProductGrid">
+          <div class="state-box">
+            <div class="spinner"></div>
+            <span data-i18n="loading">Loading products...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About preview -->
+    <section class="section" id="about">
+      <div class="container split">
+        <div class="split-visual">
+          <h3 data-i18n="aboutVisualTitle">Built for Long-term Export Cooperation</h3>
+          <p data-i18n="aboutVisualDesc">From quotation and sampling to production follow-up and shipment documents, we support your order process with clear communication.</p>
+        </div>
+
+        <div>
+          <div class="section-kicker" data-i18n="aboutKicker">Why Redafone</div>
+          <h2 class="section-title" data-i18n="aboutTitle">A responsive sourcing partner for electronics and custom gifts.</h2>
+          <ul class="check-list">
+            <li data-i18n="aboutPoint1">Flexible MOQ and OEM customization for different markets.</li>
+            <li data-i18n="aboutPoint2">Sample confirmation, production update and pre-shipment inspection.</li>
+            <li data-i18n="aboutPoint3">Experience supporting customers with quotations, packaging and export coordination.</li>
+            <li data-i18n="aboutPoint4">Fast reply in English and Chinese for smooth project communication.</li>
+          </ul>
+          <a class="btn btn-primary" href="about.html" data-i18n="learnMore">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="section gray">
+      <div class="container">
+        <div class="section-head center">
+          <div>
+            <div class="section-kicker" data-i18n="advKicker">Our Advantages</div>
+            <h2 class="section-title" data-i18n="advTitle">From Idea to Delivery</h2>
+          </div>
+        </div>
+
+        <div class="advantage-grid">
+          <article class="advantage-card">
+            <div class="num">01</div>
+            <h3 data-i18n="adv1Title">Customization</h3>
+            <p data-i18n="adv1Desc">Logo, color, material, manual and retail packaging options.</p>
+          </article>
+          <article class="advantage-card">
+            <div class="num">02</div>
+            <h3 data-i18n="adv2Title">Cost Control</h3>
+            <p data-i18n="adv2Desc">Factory-side sourcing and practical suggestions for target price.</p>
+          </article>
+          <article class="advantage-card">
+            <div class="num">03</div>
+            <h3 data-i18n="adv3Title">Quality Follow-up</h3>
+            <p data-i18n="adv3Desc">Production confirmation and inspection before balance payment.</p>
+          </article>
+          <article class="advantage-card">
+            <div class="num">04</div>
+            <h3 data-i18n="adv4Title">Export Support</h3>
+            <p data-i18n="adv4Desc">Shipping methods, documents and packing details coordination.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2 data-i18n="ctaTitle">Send your product idea, reference image or target price.</h2>
+            <p data-i18n="ctaDesc">Our sales team will reply with quotation, MOQ, packaging and shipping suggestions.</p>
+          </div>
+          <a class="btn btn-primary" href="contact.html" data-i18n="contactNow">Contact Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer>
-    <p data-en="Copyright © 2026 All Rights Reserved" data-cn="版权所有 © 2026">Copyright © 2026 All Rights Reserved</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo">REDA<span>FONE</span></div>
+          <p data-i18n="footerAbout">3C electronics, promotional gifts and OEM/ODM export supply for global customers.</p>
+        </div>
+        <div>
+          <h4 data-i18n="quickLinks">Quick Links</h4>
+          <a href="index.html" data-i18n="home">Home</a>
+          <a href="products.html" data-i18n="products">Products</a>
+          <a href="about.html" data-i18n="about">About Us</a>
+          <a href="contact.html" data-i18n="contact">Contact</a>
+        </div>
+        <div>
+          <h4 data-i18n="contactInfo">Contact</h4>
+          <a href="mailto:sales@redafone.com">sales@redafone.com</a>
+          <a href="contact.html" data-i18n="whatsapp">WhatsApp / Inquiry</a>
+        </div>
+      </div>
+      <div class="copyright">© <span id="year"></span> REDAFONE. All Rights Reserved.</div>
+    </div>
   </footer>
 
-<script>
-// ========== 这里改成你自己的信息 ==========
-const GITHUB_CONFIG = {
-  owner: "redafone",
-  repo: "mysite",
-  branch: "main",
-  productsPath: "content/products"
-};
-// ========================================
-
-let lang = "en";
-const langSwitchBtn = document.getElementById("langSwitch");
-langSwitchBtn.onclick = () => {
-  lang = lang === "en" ? "cn" : "en";
-  applyLang();
-  renderProducts();
-};
-function applyLang() {
-  document.querySelectorAll("[data-en]").forEach(el=>{
-    el.innerText = lang === "en" ? el.dataset.en : el.dataset.cn;
-  })
-}
-
-// 读取 GitHub API 拿到 md 文件列表
-async function loadProducts() {
-  const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.productsPath}?ref=${GITHUB_CONFIG.branch}`;
-  try {
-    const res = await fetch(url);
-    if(!res.ok) throw new Error("fetch failed");
-    const files = await res.json();
-    const mdFiles = files.filter(f=>f.name.endsWith(".md"));
-    const productList = [];
-    for(const f of mdFiles){
-      const raw = await fetch(f.download_url).then(r=>r.text());
-      const parsed = parseMarkdownFrontmatter(raw);
-      productList.push(parsed);
-    }
-    // 按 sort 升序排序
-    productList.sort((a,b)=> (Number(a.sort)||999) - (Number(b.sort)||999));
-    return productList;
-  } catch(err) {
-    console.error("加载产品失败：",err);
-    return [];
-  }
-}
-
-// 解析 markdown 头部 --- frontmatter
-function parseMarkdownFrontmatter(mdText){
-  const out = {
-    title_en:"",title_cn:"",desc_en:"",desc_cn:"",
-    image:"",price:"",moq:"",sort:999
-  };
-  const match = mdText.match(/---\s*([\s\S]*?)\s*---/);
-  if(!match) return out;
-  const lines = match[1].split("\n");
-  lines.forEach(line=>{
-    const [k, ...v] = line.split(":");
-    if(!k) return;
-    const key = k.trim();
-    const val = v.join(":").trim().replace(/^["']|["']$/g,"");
-    if(out.hasOwnProperty(key)) out[key] = val;
-  })
-  return out;
-}
-
-function renderProducts(){
-  const wrap = document.getElementById("productList");
-  wrap.innerHTML = "";
-  loadProducts().then(list=>{
-    if(list.length === 0) {
-      wrap.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#888;">${lang==="en"?"No products yet":"暂无产品"}</p>`;
-      return;
-    }
-    list.forEach(p=>{
-      const title = lang === "en" ? p.title_en : p.title_cn;
-      const desc = lang === "en" ? p.desc_en : p.desc_cn;
-      const imgSrc = p.image || "/images/uploads/default.jpg";
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <img src="${imgSrc}" alt="${title}" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
-        <div class="card-body">
-          <h3>${title}</h3>
-          <p>${desc.slice(0,80)}...</p>
-          <p><strong>MOQ:</strong> ${p.moq || "N/A"}</p>
-          <button class="btn detailBtn">${lang==="en"?"Details":"详情"}</button>
-          <a class="btn" href="contact.html?product=${encodeURIComponent(title)}">${lang==="en"?"Inquiry":"询价"}</a>
+  <!-- Product detail modal -->
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-grid">
+        <div class="modal-image" id="modalImage"></div>
+        <div class="modal-content">
+          <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+          <h2 id="modalTitle"></h2>
+          <div class="product-meta" id="modalMeta"></div>
+          <div class="modal-body" id="modalBody"></div>
+          <div class="card-actions" style="grid-template-columns:1fr;margin-top:24px;">
+            <a class="small-btn solid" id="modalInquiry" href="contact.html" data-i18n="inquiryThis">Inquire This Product</a>
+          </div>
         </div>
-      `;
-      card.querySelector(".detailBtn").onclick = () => showModal(p);
-      wrap.appendChild(card);
-    })
-  })
-}
+      </div>
+    </div>
+  </div>
 
-function showModal(p){
-  const modal = document.getElementById("detailModal");
-  const body = document.getElementById("modalBody");
-  const title = lang === "en" ? p.title_en : p.title_cn;
-  const desc = lang === "en" ? p.desc_en : p.desc_cn;
-  body.innerHTML = `
-    <img src="${p.image}" style="width:100%;max-height:300px;object-fit:contain;margin-bottom:16px;" onerror="this.src='https://via.placeholder.com/300x200'">
-    <h2>${title}</h2>
-    <p>${desc}</p>
-    <p><strong>Price:</strong> ${p.price || "N/A"}</p>
-    <p><strong>MOQ:</strong> ${p.moq || "N/A"}</p>
-  `
-  modal.style.display = "flex";
-}
-document.querySelector(".close").onclick = ()=> document.getElementById("detailModal").style.display = "none";
-window.onclick = e => {
-  if(e.target.id === "detailModal") document.getElementById("detailModal").style.display = "none";
-}
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 
-applyLang();
-renderProducts();
-</script>
+  <script>
+    /*
+      只需要修改这里的 GitHub 信息。
+      产品目录必须和 admin/config.yml 中的 folder 一致。
+    */
+    const GITHUB_CONFIG = {
+      owner: "redafone",
+      repo: "mysite",
+      branch: "main",
+      productsPath: "content/products",
+      maxHomeProducts: 8
+    };
+
+    const I18N = {
+      en: {
+        topbar: "Professional 3C Electronics & Promotional Gifts Manufacturer",
+        home: "Home", products: "Products", about: "About Us", contact: "Contact",
+        heroEyebrow: "OEM / ODM · Export Supply",
+        heroTitle: "Reliable Electronics & Custom Gift Solutions for Global Brands",
+        heroDesc: "We help importers, wholesalers and promotional companies source market-ready 3C products, creative gifts and customized merchandise with stable quality and responsive service.",
+        viewProducts: "View Products", getQuote: "Get a Quote",
+        stat1: "Consumer Electronics", stat2: "Logo & Packaging", stat3: "Wholesale & Export",
+        heroCardTitle: "Hot Product Categories",
+        heroCardDesc: "Audio devices, fans, smart gadgets, drinkware, keychains and promotional gifts.",
+        explore: "Explore Now", fastDelivery: "Global Shipping", fastDeliveryDesc: "Flexible logistics support.",
+        qc: "Quality Check", qcDesc: "Pre-shipment inspection.",
+        catKicker: "What We Supply", catTitle: "Product Categories",
+        catDesc: "Suitable for wholesale, retail, corporate promotion and custom brand projects.",
+        cat1Title: "3C Electronics", cat1Desc: "Earphones, speakers, fans, chargers, phone accessories and smart daily devices.",
+        cat2Title: "Promotional Gifts", cat2Desc: "Custom keychains, drinkware, gift sets, festival items and branded merchandise.",
+        cat3Title: "OEM / ODM Projects", cat3Desc: "Logo printing, color customization, packaging design and product development support.",
+        productKicker: "Selected Items", productTitle: "Latest Products",
+        productDesc: "Products are automatically loaded from the Decap CMS product collection.",
+        viewAll: "View all →", loading: "Loading products...",
+        empty: "No products yet. Please add products in Decap CMS.",
+        loadError: "Products could not be loaded. Please check GitHub repository, path or network.",
+        aboutKicker: "Why Redafone",
+        aboutTitle: "A responsive sourcing partner for electronics and custom gifts.",
+        aboutPoint1: "Flexible MOQ and OEM customization for different markets.",
+        aboutPoint2: "Sample confirmation, production update and pre-shipment inspection.",
+        aboutPoint3: "Experience supporting customers with quotations, packaging and export coordination.",
+        aboutPoint4: "Fast reply in English and Chinese for smooth project communication.",
+        learnMore: "Learn More",
+        aboutVisualTitle: "Built for Long-term Export Cooperation",
+        aboutVisualDesc: "From quotation and sampling to production follow-up and shipment documents, we support your order process with clear communication.",
+        advKicker: "Our Advantages", advTitle: "From Idea to Delivery",
+        adv1Title: "Customization", adv1Desc: "Logo, color, material, manual and retail packaging options.",
+        adv2Title: "Cost Control", adv2Desc: "Factory-side sourcing and practical suggestions for target price.",
+        adv3Title: "Quality Follow-up", adv3Desc: "Production confirmation and inspection before balance payment.",
+        adv4Title: "Export Support", adv4Desc: "Shipping methods, documents and packing details coordination.",
+        ctaTitle: "Send your product idea, reference image or target price.",
+        ctaDesc: "Our sales team will reply with quotation, MOQ, packaging and shipping suggestions.",
+        contactNow: "Contact Now",
+        footerAbout: "3C electronics, promotional gifts and OEM/ODM export supply for global customers.",
+        quickLinks: "Quick Links", contactInfo: "Contact", whatsapp: "WhatsApp / Inquiry",
+        details: "Details", inquiry: "Inquiry", inquiryThis: "Inquire This Product",
+        noDesc: "No description yet."
+      },
+      zh: {
+        topbar: "专业3C电子产品与工艺礼品出口制造商",
+        home: "首页", products: "产品中心", about: "关于我们", contact: "联系我们",
+        heroEyebrow: "OEM / ODM · 外贸出口供货",
+        heroTitle: "为全球品牌提供可靠的电子产品与定制礼品解决方案",
+        heroDesc: "我们帮助进口商、批发商和促销礼品公司采购适销的3C产品、创意礼品及定制商品，质量稳定、沟通及时。",
+        viewProducts: "查看产品", getQuote: "获取报价",
+        stat1: "消费电子", stat2: "Logo与包装定制", stat3: "批发与出口",
+        heroCardTitle: "热门产品类别",
+        heroCardDesc: "音频设备、风扇、智能小电器、杯壶、钥匙扣及促销礼品。",
+        explore: "立即浏览", fastDelivery: "全球物流", fastDeliveryDesc: "灵活的运输方案支持。",
+        qc: "质量检验", qcDesc: "发货前检验流程。",
+        catKicker: "供应范围", catTitle: "产品分类",
+        catDesc: "适用于批发、零售、企业促销和品牌定制项目。",
+        cat1Title: "3C电子产品", cat1Desc: "耳机、音箱、风扇、充电器、手机配件及智能日用产品。",
+        cat2Title: "促销工艺礼品", cat2Desc: "定制钥匙扣、杯壶、礼品套装、节日用品和品牌周边。",
+        cat3Title: "OEM / ODM项目", cat3Desc: "Logo印刷、颜色定制、包装设计及产品开发支持。",
+        productKicker: "精选产品", productTitle: "最新产品",
+        productDesc: "产品数据由 Decap CMS 商品集合自动读取。",
+        viewAll: "查看全部 →", loading: "产品加载中...",
+        empty: "暂无产品，请先在 Decap 后台添加产品。",
+        loadError: "产品加载失败，请检查 GitHub 仓库、产品目录路径或网络。",
+        aboutKicker: "为什么选择我们",
+        aboutTitle: "响应迅速的电子产品与定制礼品采购合作伙伴。",
+        aboutPoint1: "支持不同市场的灵活起订量和 OEM 定制需求。",
+        aboutPoint2: "样品确认、生产进度跟进和发货前检验。",
+        aboutPoint3: "协助报价、包装资料及出口单据协调。",
+        aboutPoint4: "中英文快速回复，让项目沟通更顺畅。",
+        learnMore: "了解更多",
+        aboutVisualTitle: "面向长期外贸合作而搭建",
+        aboutVisualDesc: "从报价、打样、生产跟进到出货资料，我们用清晰沟通支持订单全过程。",
+        advKicker: "我们的优势", advTitle: "从创意到交付",
+        adv1Title: "定制能力", adv1Desc: "支持Logo、颜色、材质、说明书和零售包装定制。",
+        adv2Title: "成本控制", adv2Desc: "贴近工厂采购，结合目标价格提供实用方案。",
+        adv3Title: "质量跟进", adv3Desc: "大货确认及尾款前检验，降低出货风险。",
+        adv4Title: "出口支持", adv4Desc: "协调运输方式、出口文件和包装细节。",
+        ctaTitle: "把产品想法、参考图或目标价格发给我们。",
+        ctaDesc: "销售团队将回复报价、MOQ、包装和运输建议。",
+        contactNow: "立即咨询",
+        footerAbout: "面向全球客户提供3C电子、促销礼品及OEM/ODM出口供应服务。",
+        quickLinks: "快速链接", contactInfo: "联系方式", whatsapp: "WhatsApp / 询盘",
+        details: "查看详情", inquiry: "立即询盘", inquiryThis: "咨询此产品",
+        noDesc: "暂无产品描述。"
+      }
+    };
+
+    let currentLang = localStorage.getItem("site_lang") || "en";
+    let loadedProducts = [];
+
+    const $grid = document.getElementById("homeProductGrid");
+    const $langBtn = document.getElementById("langBtn");
+    const $navLinks = document.getElementById("navLinks");
+    const $menuBtn = document.getElementById("menuBtn");
+    const $modal = document.getElementById("productModal");
+
+    function t(key) {
+      return I18N[currentLang][key] || I18N.en[key] || key;
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      $langBtn.textContent = currentLang === "zh" ? "EN" : "中文";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+
+      if (loadedProducts.length) {
+        renderProducts(loadedProducts);
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function mediaUrl(path) {
+      if (!path) return "";
+      const value = String(path).trim();
+      if (/^(https?:|data:|blob:)/i.test(value)) return value;
+      return "/" + value.replace(/^\/+/, "");
+    }
+
+    function productTitle(p) {
+      if (currentLang === "zh") {
+        return p.title_cn || p.title_en || p.title || p.slug || "Unnamed Product";
+      }
+      return p.title_en || p.title || p.title_cn || p.slug || "Unnamed Product";
+    }
+
+    function productDesc(p) {
+      if (currentLang === "zh") {
+        return p.desc_cn || p.short_description || p.description || p.desc_en || "";
+      }
+      return p.desc_en || p.short_description || p.description || p.desc_cn || "";
+    }
+
+    function productBody(p) {
+      if (currentLang === "zh") {
+        return p.detail_cn || p.body || p.detail_en || "";
+      }
+      return p.detail_en || p.body || p.detail_cn || "";
+    }
+
+    function parseFrontMatter(text, slug) {
+      const match = text.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
+      if (!match) {
+        return { slug, body: text, data: {} };
+      }
+
+      let data = {};
+      try {
+        data = window.jsyaml ? window.jsyaml.load(match[1]) || {} : {};
+      } catch (error) {
+        console.error("YAML parse error:", slug, error);
+      }
+
+      return {
+        slug,
+        data,
+        body: match[2] || ""
+      };
+    }
+
+    async function fetchProductFiles() {
+      const apiUrl =
+        `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}` +
+        `/contents/${GITHUB_CONFIG.productsPath}?ref=${encodeURIComponent(GITHUB_CONFIG.branch)}`;
+
+      const response = await fetch(apiUrl, {
+        headers: { Accept: "application/vnd.github+json" }
+      });
+
+      if (!response.ok) {
+        throw new Error(`GitHub API ${response.status}`);
+      }
+
+      const files = await response.json();
+      return files.filter((file) => file.type === "file" && /\.md$/i.test(file.name));
+    }
+
+    async function loadProducts() {
+      try {
+        const files = await fetchProductFiles();
+
+        if (!files.length) {
+          $grid.innerHTML = `<div class="state-box">${escapeHtml(t("empty"))}</div>`;
+          return;
+        }
+
+        const products = await Promise.all(
+          files.map(async (file) => {
+            const res = await fetch(file.download_url, { cache: "no-store" });
+            const text = await res.text();
+            const slug = file.name.replace(/\.md$/i, "");
+            const parsed = parseFrontMatter(text, slug);
+
+            return {
+              slug,
+              ...parsed.data,
+              body: parsed.body,
+              fileName: file.name
+            };
+          })
+        );
+
+        loadedProducts = products
+          .filter((p) => p.status !== "draft" && p.status !== "archived")
+          .sort((a, b) => {
+            const sa = Number(a.sort ?? a.sort_weight ?? a.order ?? 9999);
+            const sb = Number(b.sort ?? b.sort_weight ?? b.order ?? 9999);
+            if (sa !== sb) return sa - sb;
+            return productTitle(a).localeCompare(productTitle(b));
+          })
+          .slice(0, GITHUB_CONFIG.maxHomeProducts);
+
+        renderProducts(loadedProducts);
+      } catch (error) {
+        console.error(error);
+        $grid.innerHTML = `<div class="state-box error">${escapeHtml(t("loadError"))}<br><small>${escapeHtml(error.message)}</small></div>`;
+      }
+    }
+
+    function renderProducts(products) {
+      if (!products.length) {
+        $grid.innerHTML = `<div class="state-box">${escapeHtml(t("empty"))}</div>`;
+        return;
+      }
+
+      $grid.innerHTML = products.map((p, index) => {
+        const title = escapeHtml(productTitle(p));
+        const desc = escapeHtml(productDesc(p) || t("noDesc"));
+        const img = mediaUrl(p.image || p.cover || p.thumbnail);
+        const price = p.price ? `<span class="chip">${escapeHtml(p.price)}</span>` : "";
+        const moq = p.moq ? `<span class="chip">MOQ: ${escapeHtml(p.moq)}</span>` : "";
+        const category = p.category ? `<span class="chip">${escapeHtml(p.category)}</span>` : "";
+
+        return `
+          <article class="product-card">
+            <div class="product-media ${img ? "has-image" : ""}">
+              ${p.featured ? `<span class="product-badge">Featured</span>` : ""}
+              <div class="img-fallback">REDAFONE</div>
+              ${img ? `<img src="${escapeHtml(img)}" alt="${title}" loading="lazy" onerror="this.remove(); this.parentElement.classList.remove('has-image');">` : ""}
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">${title}</h3>
+              <p class="product-desc">${desc}</p>
+              <div class="product-meta">
+                ${category}
+                ${price}
+                ${moq}
+              </div>
+              <div class="card-actions">
+                <button class="small-btn light" type="button" data-action="detail" data-index="${index}">${escapeHtml(t("details"))}</button>
+                <a class="small-btn solid" href="contact.html?product=${encodeURIComponent(productTitle(p))}">${escapeHtml(t("inquiry"))}</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      $grid.querySelectorAll("[data-action='detail']").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(Number(btn.dataset.index)));
+      });
+    }
+
+    function openModal(index) {
+      const p = loadedProducts[index];
+      if (!p) return;
+
+      const title = productTitle(p);
+      const img = mediaUrl(p.image || p.cover || p.thumbnail);
+      const body = productBody(p) || productDesc(p) || t("noDesc");
+
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalImage").innerHTML = img
+        ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(title)}" onerror="this.remove()">`
+        : `<div class="img-fallback" style="position:static;height:100%;min-height:360px;display:grid;place-items:center;">REDAFONE</div>`;
+
+      const meta = [
+        p.category ? `<span class="chip">${escapeHtml(p.category)}</span>` : "",
+        p.price ? `<span class="chip">${escapeHtml(p.price)}</span>` : "",
+        p.moq ? `<span class="chip">MOQ: ${escapeHtml(p.moq)}</span>` : ""
+      ].join("");
+      document.getElementById("modalMeta").innerHTML = meta;
+
+      document.getElementById("modalBody").innerHTML = window.marked
+        ? marked.parse(body)
+        : `<p>${escapeHtml(body)}</p>`;
+
+      document.getElementById("modalInquiry").href =
+        `contact.html?product=${encodeURIComponent(title)}`;
+
+      $modal.classList.add("open");
+      $modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      $modal.classList.remove("open");
+      $modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    $modal.addEventListener("click", (e) => {
+      if (e.target === $modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    $langBtn.addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "zh" : "en";
+      localStorage.setItem("site_lang", currentLang);
+      applyLanguage();
+    });
+
+    $menuBtn.addEventListener("click", () => {
+      $navLinks.classList.toggle("open");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    applyLanguage();
+    loadProducts();
+  </script>
 </body>
 </html>
