@@ -2,25 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Factory</title>
-<link rel="stylesheet" href="css/style.css">
+<title>Products</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f7fa;padding:24px}
+.container{max-width:1200px;margin:0 auto}
+h1{color:#1976d2;margin-bottom:20px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #00000015}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-body{padding:16px}
+.card h3{color:#0d47a1;margin-bottom:8px}
+</style>
 </head>
 <body>
-<header>
-  <h1>ABC Trading</h1>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="products.html">Products</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</header>
 <div class="container">
-  <h2>Welcome</h2>
-  <p>We supply high-quality products for global buyers.</p>
-  <br>
-  <a href="products.html" class="btn">View Products</a>
+  <h1>Our Products</h1>
+  <div class="product-grid" id="productList"></div>
 </div>
+<script>
+// 简单示意：实际项目建议用构建工具 / 静态生成，这里只是演示
+async function loadProducts(){
+  const res = await fetch("/content/products/");
+  const list = await res.json();
+  const wrap = document.getElementById("productList");
+  list.sort((a,b)=>a.sort - b.sort);
+  list.forEach(p=>{
+    wrap.innerHTML += `
+      <div class="card">
+        <img src="${p.image}" alt="${p.title_en}">
+        <div class="card-body">
+          <h3>${p.title_en}</h3>
+          <p>${p.desc_en}</p>
+          <p>Price: ${p.price}</p>
+        </div>
+      </div>
+    `
+  })
+}
+loadProducts();
+</script>
 </body>
 </html>
