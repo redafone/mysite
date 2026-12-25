@@ -2,45 +2,127 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Products</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Company | 3C & Gift Manufacturer</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f4f7fa;padding:24px}
-.container{max-width:1200px;margin:0 auto}
-h1{color:#1976d2;margin-bottom:20px}
-.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #00000015}
-.card img{width:100%;height:180px;object-fit:cover}
-.card-body{padding:16px}
-.card h3{color:#0d47a1;margin-bottom:8px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+:root{
+  --primary:#165DFF;
+  --primary-dark:#0E42C4;
+  --gray:#666;
+  --light:#f5f7fa;
+}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+header{background:#fff;box-shadow:0 2px 10px #00000010;position:sticky;top:0;z-index:99}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-size:22px;font-weight:bold;color:var(--primary)}
+.nav-links{display:flex;gap:30px}
+.nav-links a{color:#333;font-weight:500}
+.nav-links a:hover{color:var(--primary)}
+.banner{background:linear-gradient(135deg,#165DFF,#4080FF);color:#fff;padding:100px 0}
+.banner h1{font-size:42px;margin-bottom:16px}
+.banner p{font-size:18px;opacity:0.95;margin-bottom:24px}
+.btn{display:inline-block;padding:12px 28px;background:#fff;color:var(--primary);border-radius:6px;font-weight:600}
+.section{padding:60px 0}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:28px;color:#222}
+.section-title span{color:var(--primary)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+.product-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px #00000012;transition:0.3s}
+.product-card:hover{transform:translateY(-6px)}
+.product-card img{width:100%;height:200px;object-fit:cover}
+.product-card .info{padding:16px}
+.product-card h3{color:#222;margin-bottom:8px}
+.product-card p{color:var(--gray);font-size:14px}
+.feature-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.feature-item{background:#fff;padding:24px;border-radius:10px;text-align:center}
+.feature-item h4{color:var(--primary);margin:12px 0}
+footer{background:#111;color:#aaa;padding:30px 0;text-align:center;font-size:14px}
+@media(max-width:768px){
+  .nav-links{gap:16px}
+  .banner h1{font-size:28px}
+}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>Our Products</h1>
-  <div class="product-grid" id="productList"></div>
-</div>
-<script>
-// 简单示意：实际项目建议用构建工具 / 静态生成，这里只是演示
-async function loadProducts(){
-  const res = await fetch("/content/products/");
-  const list = await res.json();
-  const wrap = document.getElementById("productList");
-  list.sort((a,b)=>a.sort - b.sort);
-  list.forEach(p=>{
-    wrap.innerHTML += `
-      <div class="card">
-        <img src="${p.image}" alt="${p.title_en}">
-        <div class="card-body">
-          <h3>${p.title_en}</h3>
-          <p>${p.desc_en}</p>
-          <p>Price: ${p.price}</p>
-        </div>
+<header>
+  <div class="container navbar">
+    <div class="logo">YOUR BRAND</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="banner">
+  <div class="container">
+    <h1>Professional 3C & Craft Gift Supplier</h1>
+    <p>We provide customized electronics, promotional gifts and OEM service for global buyers.</p>
+    <a href="products.html" class="btn">View Products</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our <span>Products</span></h2>
+    </div>
+    <div class="product-grid" id="homeProductList"></div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--light)">
+  <div class="container">
+    <div class="section-title">
+      <h2>Why <span>Choose Us</span></h2>
+    </div>
+    <div class="feature-row">
+      <div class="feature-item">
+        <h4>OEM & ODM</h4>
+        <p>Support custom logo, packaging and design.</p>
       </div>
-    `
-  })
+      <div class="feature-item">
+        <h4>Quality Control</h4>
+        <p>Strict inspection before shipment.</p>
+      </div>
+      <div class="feature-item">
+        <h4>Fast Reply</h4>
+        <p>Quick quotation and communication support.</p>
+      </div>
+      <div class="feature-item">
+        <h4>Global Shipping</h4>
+        <p>Flexible shipping solution for worldwide clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="text-align:center">
+    <h2 style="margin-bottom:16px">Let’s Work Together</h2>
+    <p style="color:var(--gray);margin-bottom:24px">Send your inquiry, we will reply soon.</p>
+    <a href="contact.html" class="btn">Contact Us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Your Company. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+// 简单读取产品，按sort排序展示
+async function loadHomeProducts(){
+  const wrap = document.getElementById("homeProductList");
+  // 这里是示意，真实场景你可以写静态json或者用SSG；下面为演示占位
+  wrap.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#888">Products will load from CMS after you add items in Decap.</div>`
 }
-loadProducts();
+loadHomeProducts();
 </script>
 </body>
 </html>
