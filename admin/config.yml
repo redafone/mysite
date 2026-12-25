@@ -8,7 +8,7 @@ locale: zh_Hans
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
-site_url: "https://你的域名.com"
+site_url: "https://yourdomain.com"
 
 collections:
   - name: "products"
@@ -22,15 +22,16 @@ collections:
         default_sort: asc
     fields:
       - { label: "排序权重 Sort", name: "sort", widget: "number", default: 10, required: true }
-      - { label: "中文名称", name: "title_cn", widget: "string" }
       - { label: "英文名称", name: "title_en", widget: "string" }
+      - { label: "中文名称", name: "title_cn", widget: "string" }
       - { label: "主图 Image", name: "image", widget: "image" }
-      - { label: "中文简介", name: "desc_cn", widget: "text" }
       - { label: "英文简介", name: "desc_en", widget: "text" }
-      - { label: "中文详情", name: "detail_cn", widget: "markdown" }
+      - { label: "中文简介", name: "desc_cn", widget: "text" }
       - { label: "英文详情", name: "detail_en", widget: "markdown" }
+      - { label: "中文详情", name: "detail_cn", widget: "markdown" }
       - { label: "规格 Spec", name: "spec", widget: "string" }
-      - { label: "价格 Price", name: "price", widget: "string" }
+      - { label: "MOQ", name: "moq", widget: "string" }
+      - { label: "价格参考", name: "price", widget: "string" }
 
   - name: "about"
     label: "关于我们 | About Us"
@@ -38,10 +39,10 @@ collections:
     create: false
     delete: false
     fields:
-      - { label: "中文标题", name: "title_cn", widget: "string" }
       - { label: "英文标题", name: "title_en", widget: "string" }
-      - { label: "中文内容", name: "content_cn", widget: "markdown" }
+      - { label: "中文标题", name: "title_cn", widget: "string" }
       - { label: "英文内容", name: "content_en", widget: "markdown" }
+      - { label: "中文内容", name: "content_cn", widget: "markdown" }
 
   - name: "contact"
     label: "联系我们 | Contact"
@@ -51,8 +52,9 @@ collections:
     fields:
       - { label: "公司名称", name: "company", widget: "string" }
       - { label: "地址 Address", name: "address", widget: "string" }
-      - { label: "电话 Tel", name: "tel", widget: "string" }
-      - { label: "邮箱 Email", name: "string" }
+      - { label: "Tel", name: "tel", widget: "string" }
+      - { label: "Email", name: "email", widget: "string" }
       - { label: "WhatsApp", name: "whatsapp", widget: "string" }
-      - { label: "中文备注", name: "note_cn", widget: "text" }
+      - { label: "Skype", name: "skype", widget: "string" }
       - { label: "英文备注", name: "note_en", widget: "text" }
+      - { label: "中文备注", name: "note_cn", widget: "text" }
