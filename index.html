@@ -1,128 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Company | 3C & Gift Manufacturer</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Roboto,Arial,sans-serif}
-:root{
-  --primary:#165DFF;
-  --primary-dark:#0E42C4;
-  --gray:#666;
-  --light:#f5f7fa;
-}
-a{text-decoration:none;color:inherit}
-.container{max-width:1200px;margin:0 auto;padding:0 20px}
-header{background:#fff;box-shadow:0 2px 10px #00000010;position:sticky;top:0;z-index:99}
-.navbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{font-size:22px;font-weight:bold;color:var(--primary)}
-.nav-links{display:flex;gap:30px}
-.nav-links a{color:#333;font-weight:500}
-.nav-links a:hover{color:var(--primary)}
-.banner{background:linear-gradient(135deg,#165DFF,#4080FF);color:#fff;padding:100px 0}
-.banner h1{font-size:42px;margin-bottom:16px}
-.banner p{font-size:18px;opacity:0.95;margin-bottom:24px}
-.btn{display:inline-block;padding:12px 28px;background:#fff;color:var(--primary);border-radius:6px;font-weight:600}
-.section{padding:60px 0}
-.section-title{text-align:center;margin-bottom:40px}
-.section-title h2{font-size:28px;color:#222}
-.section-title span{color:var(--primary)}
-.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
-.product-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px #00000012;transition:0.3s}
-.product-card:hover{transform:translateY(-6px)}
-.product-card img{width:100%;height:200px;object-fit:cover}
-.product-card .info{padding:16px}
-.product-card h3{color:#222;margin-bottom:8px}
-.product-card p{color:var(--gray);font-size:14px}
-.feature-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.feature-item{background:#fff;padding:24px;border-radius:10px;text-align:center}
-.feature-item h4{color:var(--primary);margin:12px 0}
-footer{background:#111;color:#aaa;padding:30px 0;text-align:center;font-size:14px}
-@media(max-width:768px){
-  .nav-links{gap:16px}
-  .banner h1{font-size:28px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products | B2B Show</title>
+  <style>
+    * {box-sizing: border-box;margin:0;padding:0;font-family:Arial,sans-serif;}
+    :root {--primary:#165DFF;--light:#f0f6ff;--text:#222;--gray:#666;}
+    body {background:#fff;color:var(--text);line-height:1.6;}
+    header {background:var(--primary);color:white;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+    .logo {font-size:20px;font-weight:bold;}
+    nav a {color:#fff;margin:0 10px;text-decoration:none;}
+    .lang-btn {padding:6px 12px;border:none;border-radius:6px;cursor:pointer;margin-left:8px;}
+    .banner {background:var(--light);padding:60px 5%;text-align:center;}
+    .banner h1 {font-size:32px;color:var(--primary);margin-bottom:12px;}
+    .container {max-width:1200px;margin:0 auto;padding:40px 5%;}
+    .section-title {text-align:center;margin-bottom:30px;font-size:24px;color:var(--primary);}
+    .product-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;}
+    .card {border:1px solid #e8edf7;border-radius:10px;overflow:hidden;transition:0.2s;}
+    .card:hover {box-shadow:0 4px 16px #00000018;}
+    .card img {width:100%;height:200px;object-fit:cover;}
+    .card-body {padding:16px;}
+    .card h3 {margin-bottom:8px;}
+    .card p {color:var(--gray);font-size:14px;margin-bottom:10px;}
+    .btn {display:inline-block;padding:8px 14px;background:var(--primary);color:white;border-radius:6px;text-decoration:none;margin:4px;}
+    footer {background:#0f3b99;color:#fff;text-align:center;padding:20px;margin-top:40px;}
+    .modal {position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;z-index:99;}
+    .modal-content {background:#fff;padding:24px;border-radius:10px;width:90%;max-width:600px;max-height:85vh;overflow-y:auto;}
+    .close {float:right;font-size:24px;cursor:pointer;}
+  </style>
 </head>
 <body>
-<header>
-  <div class="container navbar">
-    <div class="logo">YOUR BRAND</div>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="products.html">Products</a>
-      <a href="about.html">About Us</a>
-      <a href="contact.html">Contact</a>
+  <header>
+    <div class="logo">B2B Trade</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button class="lang-btn" id="langSwitch">EN / CN</button>
+    </nav>
+  </header>
+
+  <section class="banner" id="home">
+    <h1 data-en="Reliable Supplier" data-cn="靠谱外贸供应商">Reliable Supplier</h1>
+    <p data-en="We provide high-quality products for global buyers" data-cn="为全球采购商提供优质产品">We provide high-quality products for global buyers</p>
+  </section>
+
+  <div class="container" id="products">
+    <h2 class="section-title" data-en="Our Products" data-cn="产品展示">Our Products</h2>
+    <div class="product-grid" id="productList"></div>
+  </div>
+
+  <div class="modal" id="detailModal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="modalBody"></div>
     </div>
   </div>
-</header>
 
-<section class="banner">
-  <div class="container">
-    <h1>Professional 3C & Craft Gift Supplier</h1>
-    <p>We provide customized electronics, promotional gifts and OEM service for global buyers.</p>
-    <a href="products.html" class="btn">View Products</a>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-title">
-      <h2>Our <span>Products</span></h2>
-    </div>
-    <div class="product-grid" id="homeProductList"></div>
-  </div>
-</section>
-
-<section class="section" style="background:var(--light)">
-  <div class="container">
-    <div class="section-title">
-      <h2>Why <span>Choose Us</span></h2>
-    </div>
-    <div class="feature-row">
-      <div class="feature-item">
-        <h4>OEM & ODM</h4>
-        <p>Support custom logo, packaging and design.</p>
-      </div>
-      <div class="feature-item">
-        <h4>Quality Control</h4>
-        <p>Strict inspection before shipment.</p>
-      </div>
-      <div class="feature-item">
-        <h4>Fast Reply</h4>
-        <p>Quick quotation and communication support.</p>
-      </div>
-      <div class="feature-item">
-        <h4>Global Shipping</h4>
-        <p>Flexible shipping solution for worldwide clients.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container" style="text-align:center">
-    <h2 style="margin-bottom:16px">Let’s Work Together</h2>
-    <p style="color:var(--gray);margin-bottom:24px">Send your inquiry, we will reply soon.</p>
-    <a href="contact.html" class="btn">Contact Us</a>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <p>© 2026 Your Company. All Rights Reserved.</p>
-  </div>
-</footer>
+  <footer>
+    <p data-en="Copyright © 2026 All Rights Reserved" data-cn="版权所有 © 2026">Copyright © 2026 All Rights Reserved</p>
+  </footer>
 
 <script>
-// 简单读取产品，按sort排序展示
-async function loadHomeProducts(){
-  const wrap = document.getElementById("homeProductList");
-  // 这里是示意，真实场景你可以写静态json或者用SSG；下面为演示占位
-  wrap.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#888">Products will load from CMS after you add items in Decap.</div>`
+// ========== 这里改成你自己的信息 ==========
+const GITHUB_CONFIG = {
+  owner: "redafone",
+  repo: "mysite",
+  branch: "main",
+  productsPath: "content/products"
+};
+// ========================================
+
+let lang = "en";
+const langSwitchBtn = document.getElementById("langSwitch");
+langSwitchBtn.onclick = () => {
+  lang = lang === "en" ? "cn" : "en";
+  applyLang();
+  renderProducts();
+};
+function applyLang() {
+  document.querySelectorAll("[data-en]").forEach(el=>{
+    el.innerText = lang === "en" ? el.dataset.en : el.dataset.cn;
+  })
 }
-loadHomeProducts();
+
+// 读取 GitHub API 拿到 md 文件列表
+async function loadProducts() {
+  const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.productsPath}?ref=${GITHUB_CONFIG.branch}`;
+  try {
+    const res = await fetch(url);
+    if(!res.ok) throw new Error("fetch failed");
+    const files = await res.json();
+    const mdFiles = files.filter(f=>f.name.endsWith(".md"));
+    const productList = [];
+    for(const f of mdFiles){
+      const raw = await fetch(f.download_url).then(r=>r.text());
+      const parsed = parseMarkdownFrontmatter(raw);
+      productList.push(parsed);
+    }
+    // 按 sort 升序排序
+    productList.sort((a,b)=> (Number(a.sort)||999) - (Number(b.sort)||999));
+    return productList;
+  } catch(err) {
+    console.error("加载产品失败：",err);
+    return [];
+  }
+}
+
+// 解析 markdown 头部 --- frontmatter
+function parseMarkdownFrontmatter(mdText){
+  const out = {
+    title_en:"",title_cn:"",desc_en:"",desc_cn:"",
+    image:"",price:"",moq:"",sort:999
+  };
+  const match = mdText.match(/---\s*([\s\S]*?)\s*---/);
+  if(!match) return out;
+  const lines = match[1].split("\n");
+  lines.forEach(line=>{
+    const [k, ...v] = line.split(":");
+    if(!k) return;
+    const key = k.trim();
+    const val = v.join(":").trim().replace(/^["']|["']$/g,"");
+    if(out.hasOwnProperty(key)) out[key] = val;
+  })
+  return out;
+}
+
+function renderProducts(){
+  const wrap = document.getElementById("productList");
+  wrap.innerHTML = "";
+  loadProducts().then(list=>{
+    if(list.length === 0) {
+      wrap.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#888;">${lang==="en"?"No products yet":"暂无产品"}</p>`;
+      return;
+    }
+    list.forEach(p=>{
+      const title = lang === "en" ? p.title_en : p.title_cn;
+      const desc = lang === "en" ? p.desc_en : p.desc_cn;
+      const imgSrc = p.image || "/images/uploads/default.jpg";
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${imgSrc}" alt="${title}" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+        <div class="card-body">
+          <h3>${title}</h3>
+          <p>${desc.slice(0,80)}...</p>
+          <p><strong>MOQ:</strong> ${p.moq || "N/A"}</p>
+          <button class="btn detailBtn">${lang==="en"?"Details":"详情"}</button>
+          <a class="btn" href="contact.html?product=${encodeURIComponent(title)}">${lang==="en"?"Inquiry":"询价"}</a>
+        </div>
+      `;
+      card.querySelector(".detailBtn").onclick = () => showModal(p);
+      wrap.appendChild(card);
+    })
+  })
+}
+
+function showModal(p){
+  const modal = document.getElementById("detailModal");
+  const body = document.getElementById("modalBody");
+  const title = lang === "en" ? p.title_en : p.title_cn;
+  const desc = lang === "en" ? p.desc_en : p.desc_cn;
+  body.innerHTML = `
+    <img src="${p.image}" style="width:100%;max-height:300px;object-fit:contain;margin-bottom:16px;" onerror="this.src='https://via.placeholder.com/300x200'">
+    <h2>${title}</h2>
+    <p>${desc}</p>
+    <p><strong>Price:</strong> ${p.price || "N/A"}</p>
+    <p><strong>MOQ:</strong> ${p.moq || "N/A"}</p>
+  `
+  modal.style.display = "flex";
+}
+document.querySelector(".close").onclick = ()=> document.getElementById("detailModal").style.display = "none";
+window.onclick = e => {
+  if(e.target.id === "detailModal") document.getElementById("detailModal").style.display = "none";
+}
+
+applyLang();
+renderProducts();
 </script>
 </body>
 </html>
