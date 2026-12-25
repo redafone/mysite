@@ -1,11 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Site Admin</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin</title>
+  <style>
+    :root {
+      --primary: #165DFF;
+      --primary-light: #e8f0ff;
+      --text: #222;
+      --bg: #f7f9fc;
+    }
+    body { margin: 0; padding: 0; background: var(--bg); }
+    .cms-editor { --accent-color: var(--primary); }
+  </style>
 </head>
 <body>
-<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/decap-cms@^3.17.0/dist/decap-cms.js"></script>
 </body>
 </html>
