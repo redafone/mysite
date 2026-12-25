@@ -3,19 +3,81 @@ backend:
   turbo_site_id: "ba04534e-7af7-4de8-9c8e-d7e6cabad1a9"
   branch: main
 
+# 媒体图片目录
 media_folder: "images"
 public_folder: "/images"
 
+# 后台界面语言选项
+locale: "en"
+i18n:
+  structure: "multiple_files"
+  locales: ["en", "zh"]
+  default_locale: "en"
+
+# 集合定义
 collections:
   - name: "products"
-    label: "Products"
-    label_singular: "Product"
+    label:
+      en: "Products"
+      zh: "商品管理"
+    label_singular:
+      en: "Product"
+      zh: "商品"
     folder: "products"
     create: true
+    delete: true
+    i18n: true
     slug: "{{slug}}"
     fields:
-      - { label: "Product Name", name: "title", widget: "string" }
-      - { label: "Cover Image", name: "image", widget: "image" }
-      - { label: "Short Description", name: "desc", widget: "text" }
-      - { label: "Price", name: "price", widget: "string" }
-      - { label: "Detail Content", name: "body", widget: "markdown" }
+      - { label: { en: "Product Name", zh: "商品名称" }, name: "title", widget: "string", i18n: true }
+      - { label: { en: "Cover Image", zh: "封面图" }, name: "cover", widget: "image", i18n: false }
+      - { label: { en: "Gallery Images", zh: "产品图集" }, name: "gallery", widget: "list", field: { widget: "image", label: "Image" }, i18n: false }
+      - { label: { en: "Price", zh: "价格" }, name: "price", widget: "string", i18n: false }
+      - { label: { en: "MOQ", zh: "最小起订量" }, name: "moq", widget: "string", i18n: false }
+      - { label: { en: "Stock", zh: "库存" }, name: "stock", widget: "number", i18n: false }
+      - { label: { en: "Color Options", zh: "颜色规格" }, name: "colors", widget: "string", i18n: true }
+      - { label: { en: "Short Description", zh: "简短描述" }, name: "desc", widget: "text", i18n: true }
+      - { label: { en: "Detail Content", zh: "详情内容" }, name: "body", widget: "markdown", i18n: true }
+      - { label: { en: "SEO Title", zh: "SEO标题" }, name: "seo_title", widget: "string", i18n: true }
+      - { label: { en: "SEO Description", zh: "SEO描述" }, name: "seo_desc", widget: "text", i18n: true }
+
+  - name: "about"
+    label:
+      en: "About Us"
+      zh: "关于我们"
+    label_singular:
+      en: "About Page"
+      zh: "关于页面"
+    file: "content/about.md"
+    i18n: true
+    create: false
+    delete: false
+    fields:
+      - { label: { en: "Page Title", zh: "页面标题" }, name: "title", widget: "string", i18n: true }
+      - { label: { en: "Banner Image", zh: "横幅图" }, name: "banner", widget: "image", i18n: false }
+      - { label: { en: "Intro Text", zh: "简介文字" }, name: "intro", widget: "markdown", i18n: true }
+      - { label: { en: "Core Advantages", zh: "核心优势" }, name: "advantages", widget: "list", field: { widget: "string", label: { en: "Advantage", zh: "优势" } }, i18n: true }
+      - { label: { en: "SEO Title", zh: "SEO标题" }, name: "seo_title", widget: "string", i18n: true }
+      - { label: { en: "SEO Description", zh: "SEO描述" }, name: "seo_desc", widget: "text", i18n: true }
+
+  - name: "contact"
+    label:
+      en: "Contact"
+      zh: "联系我们"
+    label_singular:
+      en: "Contact Page"
+      zh: "联系页面"
+    file: "content/contact.md"
+    i18n: true
+    create: false
+    delete: false
+    fields:
+      - { label: { en: "Page Title", zh: "页面标题" }, name: "title", widget: "string", i18n: true }
+      - { label: { en: "Email", zh: "邮箱" }, name: "email", widget: "string", i18n: false }
+      - { label: { en: "Phone", zh: "电话" }, name: "phone", widget: "string", i18n: false }
+      - { label: { en: "WhatsApp", zh: "WhatsApp" }, name: "whatsapp", widget: "string", i18n: false }
+      - { label: { en: "Address", zh: "地址" }, name: "address", widget: "string", i18n: true }
+      - { label: { en: "Working Hours", zh: "工作时间" }, name: "hours", widget: "string", i18n: true }
+      - { label: { en: "Map Embed", zh: "地图嵌入代码" }, name: "map", widget: "text", i18n: false }
+      - { label: { en: "SEO Title", zh: "SEO标题" }, name: "seo_title", widget: "string", i18n: true }
+      - { label: { en: "SEO Description", zh: "SEO描述" }, name: "seo_desc", widget: "text", i18n: true }
