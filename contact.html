@@ -1,102 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us | REDAFONE</title>
-  <style>
-    :root{--blue-900:#082f7a;--blue-800:#0e42c4;--blue-700:#165dff;--blue-100:#e8f1ff;--blue-50:#f4f8ff;--text:#14213d;--muted:#667085;--border:#e2eaff;--shadow:0 18px 45px rgba(14,66,196,.10);--radius:18px}
-    *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);line-height:1.7;background:var(--blue-50)}a{text-decoration:none;color:inherit}.container{width:min(1180px,calc(100% - 40px));margin:auto}
-    .topbar{background:var(--blue-900);color:rgba(255,255,255,.82);font-size:13px;padding:8px 0}.topbar .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.topbar strong{color:#fff}
-    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}.navbar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font-size:28px;font-weight:900;color:var(--blue-700)}.logo span{color:var(--blue-900)}.nav-links{display:flex;gap:30px;font-weight:600;color:#344054}.nav-links a:hover,.nav-links a.active{color:var(--blue-700)}.lang-btn,.menu-btn{border:1px solid var(--border);background:var(--blue-50);color:var(--blue-800);border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}.menu-btn{display:none}
-    .page-hero{background:linear-gradient(135deg,#082f7a,#165dff);color:#fff;padding:72px 0}.page-hero h1{font-size:clamp(34px,5vw,50px);margin-bottom:12px}.page-hero p{color:rgba(255,255,255,.84);max-width:720px;font-size:18px}
-    .section{padding:70px 0}.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}.info-card,.form-card{background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:34px}.kicker{color:var(--blue-700);font-weight:900;letter-spacing:1.3px;text-transform:uppercase;font-size:13px;margin-bottom:10px}h2{font-size:30px;line-height:1.2;margin-bottom:14px}.info-list{display:grid;gap:18px;margin-top:26px}.info-item{display:flex;gap:14px;align-items:flex-start}.icon{flex:0 0 44px;width:44px;height:44px;border-radius:14px;background:var(--blue-100);color:var(--blue-700);display:grid;place-items:center;font-size:20px}.info-item h3{font-size:16px;margin-bottom:2px}.info-item p,.info-item a{color:var(--muted);font-size:14px;word-break:break-word}.info-item a:hover{color:var(--blue-700)}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-weight:800;font-size:14px}input,select,textarea{width:100%;border:1px solid #d7e2f7;border-radius:12px;padding:13px 14px;font:inherit;background:#fff;color:var(--text)}textarea{min-height:140px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-700);box-shadow:0 0 0 3px rgba(22,93,255,.13)}
-    .btn{border:0;cursor:pointer;background:linear-gradient(135deg,var(--blue-800),var(--blue-700));color:#fff;border-radius:12px;padding:14px 24px;font-weight:900;box-shadow:0 12px 26px rgba(22,93,255,.22)}.form-note{margin-top:14px;color:var(--muted);font-size:13px}.success{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:#ecfdf3;color:#027a48;border:1px solid #abefc6;font-weight:700}.success.show{display:block}
-    footer{background:#08142f;color:rgba(255,255,255,.68);padding:30px 0;text-align:center;font-size:14px}
-    @media(max-width:900px){.contact-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-    @media(max-width:700px){.topbar{display:none}.menu-btn{display:inline-block}.nav-links{display:none;position:absolute;left:16px;right:16px;top:68px;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:16px;padding:10px;box-shadow:var(--shadow)}.nav-links.open{display:flex}.nav-links a{padding:12px}.section{padding:50px 0}.info-card,.form-card{padding:26px 20px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | B2B Supplier</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+:root{--primary:#0052cc;--light:#e8f0ff;--dark:#111;--gray:#666;--white:#fff;}
+body{background:#f7f9fc;color:#222;line-height:1.6;}
+header{background:var(--primary);color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.logo{font-size:22px;font-weight:bold;}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:15px;}
+nav a.active{text-decoration:underline;}
+.container{width:90%;max-width:1200px;margin:0 auto;padding:40px 0;}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.block{background:#fff;padding:24px;border-radius:10px;box-shadow:0 2px 10px #00000012;margin-bottom:20px;}
+input,textarea{width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:6px;}
+button{background:var(--primary);color:white;padding:10px 18px;border:none;border-radius:6px;cursor:pointer;}
+footer{background:#111;color:#aaa;text-align:center;padding:24px;margin-top:40px;font-size:14px;}
+@media(max-width:768px){
+  header{flex-direction:column;align-items:flex-start;}
+  .row{grid-template-columns:1fr;}
+}
+</style>
 </head>
 <body>
-  <div class="topbar"><div class="container"><span data-i18n="top">Send your inquiry, quantity and customization requirements.</span><strong>sales@redafone.com</strong></div></div>
-  <header><div class="container navbar">
-    <a class="logo" href="index.html">REDA<span>FONE</span></a>
-    <nav class="nav-links" id="navLinks">
-      <a href="index.html" data-i18n="home">Home</a>
-      <a href="products.html" data-i18n="products">Products</a>
-      <a href="about.html" data-i18n="about">About Us</a>
-      <a class="active" href="contact.html" data-i18n="contact">Contact</a>
-    </nav>
-    <div> <button class="menu-btn" id="menuBtn">☰</button></div>
-  </div></header>
+<header>
+  <div class="logo">B2B Trade</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+</header>
 
-  <section class="page-hero"><div class="container">
-    <h1 data-i18n="heroTitle">Contact Us</h1>
-    <p data-i18n="heroDesc">Tell us the product, quantity, destination country and customization needs. We will reply with quotation details.</p>
-  </div></section>
-
-  <section class="section"><div class="container contact-grid">
-    <div class="info-card">
-      <div class="kicker" data-i18n="infoKicker">Contact Information</div>
-      <h2 data-i18n="infoTitle">Talk to our sales team</h2>
-      <p class="form-note" data-i18n="infoDesc">Please replace the placeholder phone, WhatsApp and address with your real company information before publishing.</p>
-      <div class="info-list">
-        <div class="info-item"><div class="icon">✉️</div><div><h3 data-i18n="email">Email</h3><a href="mailto:sales@redafone.com">sales@redafone.com</a></div></div>
-        <div class="info-item"><div class="icon">📱</div><div><h3>WhatsApp / WeChat</h3><p data-i18n="phonePlaceholder">+86-000-0000-0000（Replace with real number）</p></div></div>
-        <div class="info-item"><div class="icon">📍</div><div><h3 data-i18n="address">Address</h3><p data-i18n="addressValue">Shenzhen, Guangdong, China（Replace with real address）</p></div></div>
-        <div class="info-item"><div class="icon">🕘</div><div><h3 data-i18n="hours">Business Hours</h3><p data-i18n="hoursValue">Monday–Saturday, 9:00–18:00 GMT+8</p></div></div>
-      </div>
-    </div>
-
-    <div class="form-card">
-      <div class="kicker" data-i18n="formKicker">Inquiry Form</div>
-      <h2 data-i18n="formTitle">Send an inquiry</h2>
+<main class="container">
+  <div class="row">
+    <div class="block" id="contactInfo"></div>
+    <div class="block">
+      <h3>Send Inquiry</h3>
       <form id="inquiryForm">
-        <div class="form-grid">
-          <div class="field"><label for="name" data-i18n="name">Your Name</label><input id="name" required /></div>
-          <div class="field"><label for="company" data-i18n="company">Company</label><input id="company" /></div>
-          <div class="field"><label for="email" data-i18n="emailField">Email</label><input id="email" type="email" required /></div>
-          <div class="field"><label for="country" data-i18n="country">Country</label><input id="country" /></div>
-          <div class="field full"><label for="product" data-i18n="product">Product</label><input id="product" placeholder="Product name / model / reference link" /></div>
-          <div class="field"><label for="quantity" data-i18n="quantity">Quantity</label><input id="quantity" placeholder="e.g. 1000 pcs" /></div>
-          <div class="field"><label for="custom" data-i18n="custom">Customization</label><select id="custom"><option value="" data-i18n="none">No customization</option><option data-i18n="logo">Logo printing</option><option data-i18n="packaging">Custom packaging</option><option data-i18n="color">Color / material</option><option data-i18n="other">Other OEM/ODM</option></select></div>
-          <div class="field full"><label for="message" data-i18n="message">Message</label><textarea id="message" required placeholder="Target price, certification, packaging, delivery time, etc."></textarea></div>
-        </div>
-        <div style="margin-top:20px"><button class="btn" type="submit" data-i18n="send">Open Email to Send</button></div>
-        <div class="success" id="success" data-i18n="success">Your email app should open. If not, please email us directly.</div>
-        <p class="form-note" data-i18n="formNote">This form opens the visitor’s email app. It does not store messages on the server. For automatic form collection, connect Formspree, Web3Forms or another form service later.</p>
+        <input name="product" id="productName" readonly placeholder="Product">
+        <input name="name" placeholder="Your Name" required>
+        <input name="email" type="email" placeholder="Your Email" required>
+        <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+        <button type="submit">Send Email</button>
       </form>
     </div>
-  </div></section>
+  </div>
+</main>
 
-  <footer><div class="container">© <span id="year"></span> REDAFONE. All Rights Reserved.</div></footer>
+<footer>
+  <p>© 2026 All rights reserved.</p>
+</footer>
 
-  <script>
-    const CONTACT_EMAIL="sales@redafone.com";
-    const i18n={en:{top:"Send your inquiry, quantity and customization requirements.",home:"Home",products:"Products",about:"About Us",contact:"Contact",heroTitle:"Contact Us",heroDesc:"Tell us the product, quantity, destination country and customization needs. We will reply with quotation details.",infoKicker:"Contact Information",infoTitle:"Talk to our sales team",infoDesc:"Please replace the placeholder phone, WhatsApp and address with your real company information before publishing.",email:"Email",phonePlaceholder:"+86-000-0000-0000（Replace with real number）",address:"Address",addressValue:"Shenzhen, Guangdong, China（Replace with real address）",hours:"Business Hours",hoursValue:"Monday–Saturday, 9:00–18:00 GMT+8",formKicker:"Inquiry Form",formTitle:"Send an inquiry",name:"Your Name",company:"Company",emailField:"Email",country:"Country",product:"Product",quantity:"Quantity",custom:"Customization",none:"No customization",logo:"Logo printing",packaging:"Custom packaging",color:"Color / material",other:"Other OEM/ODM",message:"Message",send:"Open Email to Send",success:"Your email app should open. If not, please email us directly.",formNote:"This form opens the visitor’s email app. It does not store messages on the server. For automatic form collection, connect Formspree, Web3Forms or another form service later."},
-    zh:{top:"请发送产品需求、数量和定制要求。",home:"首页",products:"产品中心",about:"关于我们",contact:"联系我们",heroTitle:"联系我们",heroDesc:"告诉我们产品、数量、目的国家和定制需求，我们将回复报价细节。",infoKicker:"联系方式",infoTitle:"联系销售团队",infoDesc:"发布前请把电话、WhatsApp和地址占位内容替换成真实公司信息。",email:"邮箱",phonePlaceholder:"+86-000-0000-0000（请替换为真实号码）",address:"地址",addressValue:"中国广东省深圳市（请替换为真实地址）",hours:"工作时间",hoursValue:"周一至周六 9:00–18:00（GMT+8）",formKicker:"询盘表单",formTitle:"发送询盘",name:"您的姓名",company:"公司名称",emailField:"邮箱",country:"国家",product:"产品",quantity:"数量",custom:"定制需求",none:"不需要定制",logo:"Logo印刷",packaging:"定制包装",color:"颜色/材质",other:"其他OEM/ODM",message:"留言内容",send:"打开邮箱发送",success:"已尝试打开邮箱应用；如果没有弹出，请直接发邮件给我们。",formNote:"该表单会打开访客本地邮箱，不会在服务器保存留言。如需自动收集表单，后续可接入 Formspree、Web3Forms 等表单服务。"}};
-    function render(){document.documentElement.lang="en";document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=i18n.en[el.dataset.i18n]||el.textContent)}
-    document.getElementById("menuBtn").onclick=()=>document.getElementById("navLinks").classList.toggle("open");
-    document.getElementById("year").textContent=new Date().getFullYear();
+<script>
+const GITHUB_OWNER = "YOUR_GITHUB_USERNAME";
+const GITHUB_REPO = "YOUR_REPO_NAME";
+const BRANCH = "main";
+const RAW_PREFIX = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${BRANCH}/`;
 
-    const params=new URLSearchParams(location.search);
-    const product=params.get("product");
-    if(product) document.getElementById("product").value=product;
+const urlParams = new URLSearchParams(location.search);
+const preProduct = urlParams.get("product") || "";
+document.getElementById("productName").value = preProduct;
 
-    document.getElementById("inquiryForm").addEventListener("submit",function(e){
-      e.preventDefault();
-      const v=id=>document.getElementById(id).value.trim();
-      const subject=`Website Inquiry - ${v("product")||"General"}`;
-      const body=[
-        `Name: ${v("name")}`,`Company: ${v("company")}`,`Email: ${v("email")}`,`Country: ${v("country")}`,
-        `Product: ${v("product")}`,`Quantity: ${v("quantity")}`,`Customization: ${v("custom")}`,
-        "","Message:",v("message")
-      ].join("\n");
-      window.location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      document.getElementById("success").classList.add("show");
-    });
-    render();
-  </script>
+async function loadMarkdown(path){
+  const res = await fetch(RAW_PREFIX + path);
+  if(!res.ok) return null;
+  const text = await res.text();
+  const fm = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)/);
+  if(!fm) return {front:{},body:text};
+  const front = {};
+  fm[1].split("\n").forEach(line=>{
+    const m = line.match(/^([^:]+):\s*(.*)/);
+    if(m) front[m[1].trim()] = m[2].trim();
+  })
+  return {front,body:fm[2]};
+}
+async function loadContact(){
+  const d = await loadMarkdown("content/contact/contact.md");
+  if(!d) return;
+  const f = d.front;
+  document.getElementById("contactInfo").innerHTML = `
+    <h2>${f.title||"Contact Us"}</h2>
+    <p>Email: ${f.email||""}</p>
+    <p>WhatsApp: ${f.whatsapp||""}</p>
+    <p>Phone: ${f.phone||""}</p>
+    <p>Address: ${f.address||""}</p>
+    <p>Working Hours: ${f.hours||""}</p>
+  `;
+  document.getElementById("inquiryForm").onsubmit = e=>{
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const mailto = `mailto:${f.email}?subject=Inquiry:${fd.get("product")}&body=${encodeURIComponent(`Name: ${fd.get("name")}\nEmail: ${fd.get("email")}\n\nMessage:\n${fd.get("message")}`)}`;
+    window.location.href = mailto;
+  }
+}
+loadContact();
+</script>
 </body>
 </html>
