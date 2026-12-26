@@ -135,13 +135,12 @@
             <p class="product-desc">${esc(desc(p))}</p>
             <div class="meta">${meta}</div>
             <div class="actions">
-              <button class="btn light" data-detail="${allProducts.indexOf(p)}">Details</button>
+              <a class="btn light" target="_blank" rel="noopener" href="product-detail.html?slug=${encodeURIComponent(p.slug)}">Details</a>
               <a class="btn solid" href="contact.html?product=${encodeURIComponent(title(p))}">Inquiry</a>
             </div>
           </div>
         </article>`;
       }).join("");
-      grid.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>openModal(Number(b.dataset.detail)));
     }
 
     function openModal(i){
