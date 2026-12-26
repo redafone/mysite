@@ -1,60 +1,102 @@
 backend:
-  name: turbo-github
-  turbo_site_id: ba04534e-7af7-4de8-9c8e-d7e6cabad1a9
+  name: decap-cms
+  site_id: "YOUR_DECAP_TURBO_SITE_ID"
   branch: main
-
-locale: zh_Hans
+  squash_merges: true
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
-site_url: "https://yourdomain.com"
+publish_mode: editorial_workflow
+ui:
+  color:
+    primary: "#0052cc"
 
 collections:
+  - name: "global"
+    label: "Site Settings"
+    files:
+      - name: "settings"
+        label: "Global Settings"
+        file: "content/global/site-settings.md"
+        fields:
+          - { label: "Site Title", name: "title", widget: "string" }
+          - { label: "Meta Description", name: "description", widget: "text" }
+          - { label: "Logo", name: "logo", widget: "image" }
+          - { label: "SEO Keywords", name: "text" }
+
+  - name: "categories"
+    label: "Product Categories"
+    folder: "content/categories"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Category Name", name: "name", widget: "string" }
+      - { label: "Parent Category", name: "parent", widget: "relation", collection: "categories", search_fields: ["name"], value_field: "name", required: false }
+      - { label: "Sort Order", name: "sort", widget: "number", default: 10 }
+      - { label: "Description", name: "desc", widget: "text", required: false }
+
   - name: "products"
-    label: "产品 | Products"
+    label: "Products"
     folder: "content/products"
     create: true
     delete: true
-    sortable_fields:
-      - field: sort
-        label: "排序权重"
-        default_sort: asc
+    slug: "{{slug}}"
     fields:
-      - { label: "排序权重 Sort", name: "sort", widget: "number", default: 10, required: true }
-      - { label: "英文名称", name: "title_en", widget: "string" }
-      - { label: "中文名称", name: "title_cn", widget: "string" }
-      - { label: "主图 Image", name: "image", widget: "image" }
-      - { label: "英文简介", name: "desc_en", widget: "text" }
-      - { label: "中文简介", name: "desc_cn", widget: "text" }
-      - { label: "英文详情", name: "detail_en", widget: "markdown" }
-      - { label: "中文详情", name: "detail_cn", widget: "markdown" }
-      - { label: "规格 Spec", name: "spec", widget: "string" }
+      - { label: "Product Name", name: "name", widget: "string" }
+      - { label: "Slug (URL)", name: "slug", widget: "string" }
+      - label: "Product Images"
+        name: "images"
+        widget: "list"
+        fields:
+          - { label: "Image", name: "img", widget: "image" }
+          - { label: "Alt Text", name: "alt", widget: "string", required: false }
+      - { label: "Category", name: "category", widget: "relation", collection: "categories", search_fields: ["name"], value_field: "name" }
       - { label: "MOQ", name: "moq", widget: "string" }
-      - { label: "价格参考", name: "price", widget: "string" }
+      - { label: "Short Description", name: "short_desc", widget: "text" }
+      - { label: "Full Description", name: "full_desc", widget: "markdown" }
+      - { label: "Specifications", name: "spec", widget: "markdown", required: false }
+      - { label: "Sort Order", name: "sort", widget: "number", default: 10 }
+      - { label: "Active / Show on website", name: "active", widget: "boolean", default: true }
 
   - name: "about"
-    label: "关于我们 | About Us"
-    folder: "content/about"
-    create: false
-    delete: false
-    fields:
-      - { label: "英文标题", name: "title_en", widget: "string" }
-      - { label: "中文标题", name: "title_cn", widget: "string" }
-      - { label: "英文内容", name: "content_en", widget: "markdown" }
-      - { label: "中文内容", name: "content_cn", widget: "markdown" }
+    label: "About Page"
+    files:
+      - name: "about"
+        label: "About Content"
+        file: "content/about/about.md"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Banner Image", name: "banner", widget: "image", required: false }
+          - { label: "Company Intro", name: "intro", widget: "markdown" }
+          - { label: "Our Advantages", name: "advantages", widget: "markdown", required: false }
+          - { label: "Factory / Cert Image", name: "factory_img", widget: "image", required: false }
 
   - name: "contact"
-    label: "联系我们 | Contact"
-    folder: "content/contact"
-    create: false
-    delete: false
+    label: "Contact Page"
+    files:
+      - name: "contact"
+        label: "Contact Info"
+        file: "content/contact/contact.md"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Banner Image", name: "banner", widget: "image", required: false }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "WhatsApp", name: "whatsapp", widget: "string" }
+          - { label: "Phone", name: "phone", widget: "string" }
+          - { label: "Address", name: "address", widget: "text" }
+          - { label: "Working Hours", name: "hours", widget: "text" }
+          - { label: "Google Map Embed Code", name: "map_code", widget: "text", required: false }
+
+  - name: "banners"
+    label: "Home Banners"
+    folder: "content/banners"
+    create: true
+    delete: true
     fields:
-      - { label: "公司名称", name: "company", widget: "string" }
-      - { label: "地址 Address", name: "address", widget: "string" }
-      - { label: "Tel", name: "tel", widget: "string" }
-      - { label: "Email", name: "email", widget: "string" }
-      - { label: "WhatsApp", name: "whatsapp", widget: "string" }
-      - { label: "Skype", name: "skype", widget: "string" }
-      - { label: "英文备注", name: "note_en", widget: "text" }
-      - { label: "中文备注", name: "note_cn", widget: "text" }
+      - { label: "Banner Image", name: "img", widget: "image" }
+      - { label: "Banner Title", name: "title", widget: "string" }
+      - { label: "Subtitle", name: "subtitle", widget: "text", required: false }
+      - { label: "Link URL", name: "link", widget: "string", required: false }
+      - { label: "Sort", name: "sort", widget: "number", default: 10 }
