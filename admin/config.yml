@@ -1,6 +1,6 @@
 backend:
-  name: decap-cms
-  site_id: "ba04534e-7af7-4de8-9c8e-d7e6cabad1a9"
+  name: turbo-github
+  turbo_site_id: "ba04534e-7af7-4de8-9c8e-d7e6cabad1a9"
   branch: main
   squash_merges: true
 
@@ -23,7 +23,7 @@ collections:
           - { label: "Site Title", name: "title", widget: "string" }
           - { label: "Meta Description", name: "description", widget: "text" }
           - { label: "Logo", name: "logo", widget: "image" }
-          - { label: "SEO Keywords", name: "text" }
+          - { label: "SEO Keywords", name: "keywords", widget: "text" }
 
   - name: "categories"
     label: "Product Categories"
