@@ -986,7 +986,6 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="lang-btn" id="langBtn" type="button">中文</button>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
       </div>
     </div>
@@ -1318,11 +1317,11 @@
       }
     };
 
-    let currentLang = localStorage.getItem("site_lang") || "en";
+    let currentLang = "en";
     let loadedProducts = [];
 
     const $grid = document.getElementById("homeProductGrid");
-    const $langBtn = document.getElementById("langBtn");
+    const $langBtn = { textContent: "" };
     const $navLinks = document.getElementById("navLinks");
     const $menuBtn = document.getElementById("menuBtn");
     const $modal = document.getElementById("productModal");
@@ -1550,11 +1549,7 @@
       if (e.key === "Escape") closeModal();
     });
 
-    $langBtn.addEventListener("click", () => {
-      currentLang = currentLang === "en" ? "zh" : "en";
-      localStorage.setItem("site_lang", currentLang);
-      applyLanguage();
-    });
+    
 
     $menuBtn.addEventListener("click", () => {
       $navLinks.classList.toggle("open");
