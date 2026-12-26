@@ -1490,7 +1490,7 @@
                 ${moq}
               </div>
               <div class="card-actions">
-                <button class="small-btn light" type="button" data-action="detail" data-index="${index}">${escapeHtml(t("details"))}</button>
+                <a class="small-btn light" target="_blank" rel="noopener" href="product-detail.html?slug=${encodeURIComponent(p.slug)}">${escapeHtml(t("details"))}</a>
                 <a class="small-btn solid" href="contact.html?product=${encodeURIComponent(productTitle(p))}">${escapeHtml(t("inquiry"))}</a>
               </div>
             </div>
@@ -1498,9 +1498,6 @@
         `;
       }).join("");
 
-      $grid.querySelectorAll("[data-action='detail']").forEach((btn) => {
-        btn.addEventListener("click", () => openModal(Number(btn.dataset.index)));
-      });
     }
 
     function openModal(index) {
@@ -1562,3 +1559,4 @@
   </script>
 </body>
 </html>
+<!-- （注：内容由AI生成） -->
